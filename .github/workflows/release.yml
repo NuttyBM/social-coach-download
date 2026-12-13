@@ -1,0 +1,20 @@
+name: Publish release
+on:
+  push:
+    branches: [main]
+    paths: [version.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release from SocialCoach.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=$(tr -d '[:space:]' < version.txt)
+          title=$(head -1 notes.md | cut -d: -f1)
+          gh release create "v$code" SocialCoach.apk --title "$title" --notes-file notes.md --latest
