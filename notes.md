@@ -1,1 +1,1 @@
-Version 4.1: clear transcripts (Deepgram) with AI scoring and summaries, and it uses your plugged-in clip-on mic automatically.
+Version 4.2: recognizes the voices of people you know (encrypted, on your phone only) and gives an encouraging recap: what went well, what to keep building, and one thing to try next time.
