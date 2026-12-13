@@ -1,1 +1,1 @@
-Version 4.2: recognizes the voices of people you know (encrypted, on your phone only) and gives an encouraging recap: what went well, what to keep building, and one thing to try next time.
+Version 5.0: three plans, AI practice partners (roofing objections by voice), tone check, hiring interview coach, presentation practice, sales talk stats, playbook, follow-up drafts, meeting search, Excel export, and autosave.
