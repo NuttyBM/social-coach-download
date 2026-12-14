@@ -1,1 +1,1 @@
-Version 5.1: battery saver for long events, Helpful / Not right buttons that tune your coaching, roofing playbook presets (insurance, retail, repair), and a fingerprint lock.
+Version 5.2: Art of the Sale (honest decision psychology for roofing, with a pre-call card) and Encouraging Others (helping people believe in themselves), each with practice roleplays.
