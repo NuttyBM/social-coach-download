@@ -1,1 +1,1 @@
-Version 5.0: three plans, AI practice partners (roofing objections by voice), tone check, hiring interview coach, presentation practice, sales talk stats, playbook, follow-up drafts, meeting search, Excel export, and autosave.
+Version 5.1: battery saver for long events, Helpful / Not right buttons that tune your coaching, roofing playbook presets (insurance, retail, repair), and a fingerprint lock.
