@@ -1,4 +1,4 @@
-Social Coach 5.4
+Social Coach 5.5
 
-- Candidate scorecard for hiring interviews: scores the candidate 1-5 on your own job criteria, shows the answer behind each score, and suggests questions for anything not covered.
-- Fair by design: job-related answers only.
+- Skill Academy: 7 skills, 5 levels each, 70 in-depth lessons that unlock as you improve.
+- Import recordings: phone calls (Samsung recorder), Zoom, Meet, voice memos, or transcript files. Also works from Share.
