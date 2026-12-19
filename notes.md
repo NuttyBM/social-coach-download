@@ -1,4 +1,5 @@
-Social Coach 5.7
+Social Coach 6.0
 
-- Practice talk no longer cuts you off at a normal pause. It keeps listening until you pause for 5 seconds (change it in Settings) or tap Done.
-- Includes everything in 5.6 (Hormozi Sales Playbook).
+- New home: Business, Social, and Family tabs.
+- Parents & Kids: 4 kid styles with how to motivate, encourage, handle chores, and keep respect both ways; family profiles, a quick style quiz, and a family talk check.
+- My style: find your communication style so coaching fits you and the person you talk with.
