@@ -1,4 +1,4 @@
-/* Social Coach web version. Content comes from data.js, exported from the Android app.
+/* Ask Ned web version. Content comes from data.js, exported from the Android app.
    Everything you enter stays in this browser (localStorage). Nothing is sent anywhere. */
 (function () {
   "use strict";
@@ -41,7 +41,7 @@
     const tab = get("tab", 1);
     const tabs = ["💼 Business", "💬 Social", "👨‍👩‍👧 Family"];
     const big = (label, sub, color, href) => `<button class="big" style="background:${color}" data-go="${href}"><b>${esc(label)}</b><span>${esc(sub)}</span></button>`;
-    let h = `<div class="top"><h1>Social Coach</h1><button class="iconbtn" data-go="#/learn">📚 Learn</button><button class="iconbtn" data-go="#/history" aria-label="My scorecards">📊</button><button class="iconbtn" data-go="#/about" aria-label="About">ⓘ</button></div>`;
+    let h = `<div class="top"><h1>Ask Ned</h1><button class="iconbtn" data-go="#/learn">📚 Learn</button><button class="iconbtn" data-go="#/history" aria-label="My scorecards">📊</button><button class="iconbtn" data-go="#/about" aria-label="About">ⓘ</button></div>`;
     h += `<div class="tabs">${tabs.map((t, i) => `<button class="${i === tab ? "on" : ""}" data-tab="${i}">${t}</button>`).join("")}</div><div class="body">`;
     if (!isStandalone() && !get("hideInstall", false)) {
       h += `<div class="banner"><button class="x" data-hideinstall aria-label="Dismiss">✕</button><b>📲 Put it on your home screen</b>On iPhone: tap the Share button in Safari, then <b style="display:inline">Add to Home Screen</b>. It opens like an app.</div>`;
@@ -479,7 +479,7 @@
     h += card("What's in the full Android app", `<p>Pocket Record (records with the screen off), sales and business meeting recaps, AI roleplay, tone check, and AI summaries are only in the Android app.</p>`);
     h += card("Feedback", `<p>Testing this for Drew? Tell him what was confusing, what you'd use, and what's missing.</p>`);
     h += `<button class="btn ghost" data-reset>Erase my data on this phone</button>`;
-    return h + `<p class="muted" style="text-align:center">Social Coach web · v1</p></div>`;
+    return h + `<p class="muted" style="text-align:center">Ask Ned web · v2</p></div>`;
   };
 
   // ---------------------------------------------------------------- router

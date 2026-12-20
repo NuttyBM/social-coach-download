@@ -1,6 +1,6 @@
-# Social Coach web version
+# Ask Ned web version
 
-A no-install version of Social Coach for iPhone (and any browser): topics and talking points,
+A no-install version of Ask Ned for iPhone (and any browser): topics and talking points,
 Learn lessons, Skill Academy, practice prompts, practice out loud (speech counted on the phone),
 scorecards, My style, Parents & Kids, Art of the Sale, Hormozi playbook, Encouraging Others.
 
