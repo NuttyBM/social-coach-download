@@ -13,16 +13,16 @@
   const go = (h) => { location.hash = h; };
   const cat = (id) => D.categories.find((c) => c.id === id);
   const kidType = (id) => D.kidTypes.find((t) => t.id === id);
-  const SKILL_COLORS = ["#FF6B6B", "#F4B400", "#2BB673", "#4D96FF", "#9B5DE5", "#FF9F1C"];
-  const LEVEL_COLORS = { Natural: "#9B5DE5", Pro: "#2BB673", Solid: "#4D96FF", Rising: "#FF9F1C", Rookie: "#FF6B6B" };
+  const SKILL_COLORS = ["#2563EB", "#B45309", "#047857", "#0369A1", "#4F46E5", "#0F766E"];
+  const LEVEL_COLORS = { Natural: "#4F46E5", Pro: "#047857", Solid: "#2563EB", Rising: "#B45309", Rookie: "#64748B" };
   const levelFor = (t) => (t >= 90 ? "Natural" : t >= 75 ? "Pro" : t >= 60 ? "Solid" : t >= 40 ? "Rising" : "Rookie");
-  const C = { art: "#7B2CBF", enc: "#2BB673", hz: "#E85D04", family: "#0096C7", ink: "#2D2A32", focus: "#FF9F1C", style: "#7B2CBF", talk: "#F15BB5", learn: "#4D96FF" };
+  const C = { art: "#4F46E5", enc: "#047857", hz: "#C2410C", family: "#0369A1", ink: "#0F172A", focus: "#B45309", style: "#4F46E5", talk: "#2563EB", learn: "#2563EB" };
   const BIZ = ["interviews", "hiring", "sales"], FAM = ["family"];
   const fmtDate = (t) => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
   const ul = (items) => "<ul>" + items.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
   const card = (title, inner, bg, tc) => `<div class="card"${bg ? ` style="background:${bg}"` : ""}>${title ? `<h3${tc ? ` style="color:${tc}"` : ""}>${esc(title)}</h3>` : ""}${inner}</div>`;
   const tint = (c, a) => `color-mix(in srgb, ${c} ${Math.round(a * 100)}%, #fff)`;
-  const header = (title, color) => `<div class="hdr" style="background:${color}"><button aria-label="Back" data-back>‹</button><h2>${esc(title)}</h2></div>`;
+  const header = (title, color) => `<div class="hdr" style="--c:${color}"><button aria-label="Back" data-back>‹</button><h2>${esc(title)}</h2></div>`;
   const quizResult = (picks) => { const n = [0, 0, 0, 0]; picks.forEach((p) => { if (p >= 0) n[p]++; }); return n.indexOf(Math.max(...n)); };
   const allPrinciples = () => [].concat(D.principles, D.encouragePrinciples, D.hormoziPrinciples);
   const isStandalone = () => window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
@@ -40,8 +40,8 @@
   screens.home = () => {
     const tab = get("tab", 1);
     const tabs = ["💼 Business", "💬 Social", "👨‍👩‍👧 Family"];
-    const big = (label, sub, color, href) => `<button class="big" style="background:${color}" data-go="${href}"><b>${esc(label)}</b><span>${esc(sub)}</span></button>`;
-    let h = `<div class="top"><h1>Social Coach</h1><button class="iconbtn" data-go="#/learn">📚 Learn</button><button class="iconbtn" data-go="#/history" aria-label="My scorecards">📊</button><button class="iconbtn" data-go="#/about" aria-label="About">ⓘ</button></div>`;
+    const big = (label, sub, color, href) => `<button class="big" style="--c:${color}" data-go="${href}"><b>${esc(label)}</b><span>${esc(sub)}</span></button>`;
+    let h = `<div class="top"><h1><span class="soft">Social</span> Coach</h1><button class="iconbtn" data-go="#/learn">📚 Learn</button><button class="iconbtn" data-go="#/history" aria-label="My scorecards">📊</button><button class="iconbtn" data-go="#/about" aria-label="About">ⓘ</button></div>`;
     h += `<div class="tabs">${tabs.map((t, i) => `<button class="${i === tab ? "on" : ""}" data-tab="${i}">${t}</button>`).join("")}</div><div class="body">`;
     if (!isStandalone() && !get("hideInstall", false)) {
       h += `<div class="banner"><button class="x" data-hideinstall aria-label="Dismiss">✕</button><b>📲 Put it on your home screen</b>On iPhone: tap the Share button in Safari, then <b style="display:inline">Add to Home Screen</b>. It opens like an app.</div>`;
@@ -50,12 +50,12 @@
       h += big("🎤 Practice a presentation", "Talk out loud: pace, filler words, and tips", C.talk, "#/talk/speaking");
       h += big("🧠 Art of the Sale", "Helping people decide, ethically", C.art, "#/principles/art");
       h += big("🔥 Hormozi Sales Playbook", "CLOSER, offers, objection layers", C.hz, "#/principles/hz");
-      h += big("🎭 Roleplay scenarios", "Practice with a friend playing the other side", "#F4B400", "#/roleplays");
+      h += big("🎭 Roleplay scenarios", "Practice with a friend playing the other side", "#B45309", "#/roleplays");
     } else if (tab === 1) {
       const fw = focusWeek();
       h += big("🎯 This week: " + fw.title, fw.why + " (" + fw.source + ")", C.focus, "#/focus");
-      h += `<button class="big" style="background:${C.ink}" data-go="#/talk/social"><b>🎙️ Practice out loud</b><span>Talk through a practice prompt and get pace and filler-word feedback</span></button>`;
-      h += big("🎭 Roleplay scenarios", "Practice with a friend playing the other side", "#F4B400", "#/roleplays");
+      h += `<button class="big" style="--c:${C.ink}" data-go="#/talk/social"><b>🎙️ Practice out loud</b><span>Talk through a practice prompt and get pace and filler-word feedback</span></button>`;
+      h += big("🎭 Roleplay scenarios", "Practice with a friend playing the other side", "#B45309", "#/roleplays");
       h += big("🌱 Encouraging Others", "Help people believe in themselves", C.enc, "#/principles/enc");
       const mine = kidType(get("myStyle", null));
       h += big("🪞 My style", mine ? `You're a ${mine.name}. See what that means.` : "Take the 1-minute quiz", C.style, "#/mystyle");
@@ -65,7 +65,7 @@
     }
     const cats = D.categories.filter((c) => (tab === 0 ? BIZ.includes(c.id) : tab === 2 ? FAM.includes(c.id) : !BIZ.includes(c.id) && !FAM.includes(c.id)));
     h += `<div class="h2">Topics and practice</div>`;
-    h += cats.map((c) => `<button class="cat" style="background:${hex(c.color)}" data-go="#/cat/${c.id}"><span class="em">${c.emoji}</span><div><b>${esc(c.name)}</b><span>${esc(c.tagline)}</span></div></button>`).join("");
+    h += cats.map((c) => `<button class="cat" style="--c:${hex(c.color)}" data-go="#/cat/${c.id}"><span class="em">${c.emoji}</span><div><b>${esc(c.name)}</b><span>${esc(c.tagline)}</span></div></button>`).join("");
     return h + `<p class="muted" style="text-align:center;margin-top:16px">Your notes and scores stay on this phone.</p></div>`;
   };
 
@@ -131,15 +131,15 @@
     const n = names.length, cx = 150, cy = 150, R = 95;
     const pt = (i, r) => { const a = -Math.PI / 2 + (2 * Math.PI * i) / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
     let s = `<svg viewBox="-55 0 410 300" width="100%" role="img" aria-label="Skill chart">`;
-    for (let ring = 1; ring <= 5; ring++) s += `<polygon points="${names.map((_, i) => pt(i, (R * ring) / 5).join(",")).join(" ")}" fill="none" stroke="#EDE7E0" stroke-width="1.5"/>`;
-    names.forEach((_, i) => { const [x, y] = pt(i, R); s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#EDE7E0"/>`; });
-    s += `<polygon points="${scores.map((v, i) => pt(i, (R * v) / 10).join(",")).join(" ")}" fill="rgba(255,107,107,.28)" stroke="#FF6B6B" stroke-width="3" stroke-linejoin="round"/>`;
+    for (let ring = 1; ring <= 5; ring++) s += `<polygon points="${names.map((_, i) => pt(i, (R * ring) / 5).join(",")).join(" ")}" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>`;
+    names.forEach((_, i) => { const [x, y] = pt(i, R); s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#E2E8F0"/>`; });
+    s += `<polygon points="${scores.map((v, i) => pt(i, (R * v) / 10).join(",")).join(" ")}" fill="rgba(37,99,235,.18)" stroke="#2563EB" stroke-width="3" stroke-linejoin="round"/>`;
     scores.forEach((v, i) => { const [x, y] = pt(i, (R * v) / 10); s += `<circle cx="${x}" cy="${y}" r="5" fill="${SKILL_COLORS[i % 6]}"/>`; });
     names.forEach((nm, i) => {
       const [x, y] = pt(i, R + 24);
       const anchor = Math.abs(x - cx) < 5 ? "middle" : x > cx ? "start" : "end";
       const words = nm.split(" "); const lines = words.length > 2 ? [words.slice(0, 2).join(" "), words.slice(2).join(" ")] : [nm];
-      s += `<text x="${x}" y="${y}" font-size="12" fill="#2D2A32" text-anchor="${anchor}" dominant-baseline="middle">${lines.map((l, k) => `<tspan x="${x}" dy="${k ? 13 : 0}">${esc(l)}</tspan>`).join("")}</text>`;
+      s += `<text x="${x}" y="${y}" font-size="12" fill="#0F172A" text-anchor="${anchor}" dominant-baseline="middle">${lines.map((l, k) => `<tspan x="${x}" dy="${k ? 13 : 0}">${esc(l)}</tspan>`).join("")}</text>`;
     });
     return s + "</svg>";
   }
@@ -147,7 +147,7 @@
   function progressLine(totals, color) {
     const w = 300, hgt = 110, n = totals.length;
     const pts = totals.map((t, i) => [12 + ((w - 24) * i) / Math.max(1, n - 1), hgt - 10 - ((hgt - 20) * t) / 100]);
-    return `<svg viewBox="0 0 ${w} ${hgt}" width="100%"><polyline points="${pts.map((p) => p.join(",")).join(" ")}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${color}"/><text x="${p[0]}" y="${p[1] - 9}" font-size="11" text-anchor="middle" fill="#7A7380">${totals[i]}</text>`).join("")}</svg>`;
+    return `<svg viewBox="0 0 ${w} ${hgt}" width="100%"><polyline points="${pts.map((p) => p.join(",")).join(" ")}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${color}"/><text x="${p[0]}" y="${p[1] - 9}" font-size="11" text-anchor="middle" fill="#64748B">${totals[i]}</text>`).join("")}</svg>`;
   }
 
   const total = (e) => Math.floor((e.scores.reduce((a, b) => a + b, 0) * 100) / (e.scores.length * 10));
@@ -295,7 +295,7 @@
   // ---------------------------------------------------------------- learn
   screens.learn = () => {
     let h = header("📚 Learn", C.learn) + `<div class="body">`;
-    h += `<button class="big" style="background:#1B263B" data-go="#/academy"><b>🎓 Skill Academy</b><span>${D.tracks.length} skills, 5 levels each, short lessons with a drill</span></button>`;
+    h += `<button class="big" style="--c:#0F172A" data-go="#/academy"><b>🎓 Skill Academy</b><span>${D.tracks.length} skills, 5 levels each, short lessons with a drill</span></button>`;
     h += `<div class="h2">Time-tested books</div>`;
     h += D.books.map((b, i) => `<button class="row" data-go="#/book/${i}"><span class="em" style="width:10px;height:44px;border-radius:5px;background:${hex(b.color)}"></span><div><b>${esc(b.title)}</b><small>${esc(b.author)} · ${b.lessons.length} lessons</small></div></button>`).join("");
     return h + "</div>";
@@ -311,7 +311,7 @@
 
   screens.academy = () => {
     const done = get("acDone", {});
-    let h = header("🎓 Skill Academy", "#1B263B") + `<div class="body"><p class="muted">Each skill has five levels: ${D.levelNames.join(", ")}. Check off a lesson once you've done its drill.</p>`;
+    let h = header("🎓 Skill Academy", "#0F172A") + `<div class="body"><p class="muted">Each skill has five levels: ${D.levelNames.join(", ")}. Check off a lesson once you've done its drill.</p>`;
     h += D.tracks.map((t) => {
       const n = t.levels.reduce((a, l) => a + l.lessons.length, 0);
       const d = Object.keys(done).filter((k) => k.startsWith(t.id + ":")).length;
@@ -365,14 +365,14 @@
     h += card("The idea", `<p style="font-size:17px">${esc(p.idea)}</p>`, "", tc);
     h += card(k === "art" ? "Why it works at the kitchen table" : "Why it works", `<p>${esc(p.why)}</p>`, "", tc);
     h += card("💬 Say it like this", ul(p.say), tint(tc, 0.1), tc);
-    h += card("Keep it honest", `<p>${esc(p.avoid)}</p>`, "#FFF0C2");
+    h += card("Keep it honest", `<p>${esc(p.avoid)}</p>`, "#FFFBEB");
     const persona = p.practice && D.personas.find((x) => x.id === p.practice);
     if (persona) h += `<button class="btn" style="background:${tc}" data-go="#/roleplay/${persona.id}">🎭 Practice this: ${esc(persona.name)}</button>`;
     return h + "</div>";
   };
 
   screens.roleplays = () => {
-    let h = header("🎭 Roleplay scenarios", "#F4B400") + `<div class="body"><p class="muted">Grab a friend, spouse or coworker. They play the other person, you practice. Then swap. (The Android app can play the other side with AI; that part isn't in the web version.)</p>`;
+    let h = header("🎭 Roleplay scenarios", "#B45309") + `<div class="body"><p class="muted">Grab a friend, spouse or coworker. They play the other person, you practice. Then swap. (The Android app can play the other side with AI; that part isn't in the web version.)</p>`;
     h += D.personas.map((p) => `<button class="row" data-go="#/roleplay/${p.id}"><span class="em">${p.emoji}</span><div><b>${esc(p.name)}</b><small>${esc(p.setup)}</small></div></button>`).join("");
     return h + "</div>";
   };
@@ -380,7 +380,7 @@
   screens.roleplay = (id) => {
     const p = D.personas.find((x) => x.id === id); if (!p) return screens.roleplays();
     const related = allPrinciples().filter((x) => x.practice === id);
-    let h = header(p.emoji + " " + p.name, "#F4B400") + `<div class="body">`;
+    let h = header(p.emoji + " " + p.name, "#B45309") + `<div class="body">`;
     h += card("The setup", `<p style="font-size:17px">${esc(p.setup)}</p>`);
     h += card("How to run it", ul(["Your partner plays the other person. Tell them the setup above.", "Go for 3 to 5 minutes. Don't stop to fix things, just keep going.", "Afterward, ask them: what's one thing I did well, and one thing to try?", "Swap roles once. Hearing it from the other side teaches a lot."]));
     if (related.length) h += card("Lessons this practices", related.map((r) => `<p><a href="#/principle/${r.id}">${r.emoji} ${esc(r.name)}</a></p>`).join(""));
