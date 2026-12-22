@@ -1,0 +1,49 @@
+name: Daily briefing
+on:
+  schedule:
+    - cron: "17 11 * * *"   # 5:17 AM Central in winter, 6:17 AM in summer
+  workflow_dispatch:
+  pull_request:
+    paths: ["tools/briefing/**", ".github/workflows/briefing.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: briefing-${{ github.event_name == 'pull_request' && github.ref || 'daily' }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r tools/briefing/requirements.txt
+      - run: python -m unittest
+        working-directory: tools/briefing
+  publish:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r tools/briefing/requirements.txt
+      - name: Write today's briefing
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python tools/briefing/make_briefing.py "$RUNNER_TEMP/briefing.json"
+      - name: Put it on the daily-briefing branch
+        run: |
+          # This branch only ever holds the latest briefing, so each day replaces the last.
+          git checkout --orphan daily-briefing
+          git rm -rfq .
+          cp "$RUNNER_TEMP/briefing.json" .
+          git add briefing.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Briefing for $(TZ=America/Chicago date +%F)"
+          git push -f origin HEAD:refs/heads/daily-briefing
